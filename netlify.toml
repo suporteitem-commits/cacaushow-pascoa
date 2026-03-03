@@ -1,0 +1,24 @@
+[build]
+  command = "npx vite build"
+  publish = "dist/public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/api/criar-pix"
+  to = "/.netlify/functions/criar-pix"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pix-webhook"
+  to = "/.netlify/functions/pix-webhook"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
